@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Draft a one-page resume from an authorized JSON experience vault."""
 import argparse
-import html
 import json
 import re
+import tempfile
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -91,24 +91,31 @@ def pdf_write(md, path):
     except ImportError as exc:
         raise SystemExit("PDF export needs reportlab. Install with: python3 -m pip install reportlab") from exc
     pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
-    body = ParagraphStyle("Body", fontName="STSong-Light", fontSize=8.4, leading=10.3, spaceAfter=2, wordWrap="CJK", alignment=TA_LEFT)
-    h1 = ParagraphStyle("Section", parent=body, fontSize=10.2, leading=12, textColor=colors.HexColor("#253858"), spaceBefore=5, spaceAfter=2)
-    h2 = ParagraphStyle("Record", parent=body, fontSize=8.8, leading=10.5, spaceBefore=2, spaceAfter=1)
-    title = ParagraphStyle("Name", parent=body, fontSize=16, leading=18, spaceAfter=4)
-    story=[]
-    for line in md.splitlines():
-        line=line.strip()
-        if not line:
-            continue
-        if line.startswith("### "): style=h2; line=line[4:]
-        elif line.startswith("## "): style=h1; line=line[3:]
-        elif line.startswith("# "): style=title; line=line[2:]
-        else: style=body
-        if line.startswith("- "): line="• " + line[2:]
-        line=re.sub(r"\*\*(.*?)\*\*",r"<b>\1</b>",line)
-        story.append(Paragraph(line,style))
-    doc=SimpleDocTemplate(str(path),pagesize=A4,rightMargin=28,leftMargin=28,topMargin=24,bottomMargin=24,title="Resume")
-    doc.build(story)
+    with tempfile.TemporaryDirectory() as td:
+        candidate=Path(td)/"candidate.pdf"
+        for scale in (1.0,0.92,0.84,0.76,0.68,0.60):
+            body = ParagraphStyle("Body", fontName="STSong-Light", fontSize=8.4*scale, leading=10.3*scale, spaceAfter=2*scale, wordWrap="CJK", alignment=TA_LEFT)
+            h1 = ParagraphStyle("Section", parent=body, fontSize=10.2*scale, leading=12*scale, textColor=colors.HexColor("#253858"), spaceBefore=5*scale, spaceAfter=2*scale)
+            h2 = ParagraphStyle("Record", parent=body, fontSize=8.8*scale, leading=10.5*scale, spaceBefore=2*scale, spaceAfter=1*scale)
+            title = ParagraphStyle("Name", parent=body, fontSize=16*scale, leading=18*scale, spaceAfter=4*scale)
+            story=[]
+            for line in md.splitlines():
+                line=line.strip()
+                if not line: continue
+                if line.startswith("### "): style=h2; line=line[4:]
+                elif line.startswith("## "): style=h1; line=line[3:]
+                elif line.startswith("# "): style=title; line=line[2:]
+                else: style=body
+                if line.startswith("- "): line="• " + line[2:]
+                line=re.sub(r"\*\*(.*?)\*\*",r"<b>\1</b>",line)
+                story.append(Paragraph(line,style))
+            doc=SimpleDocTemplate(str(candidate),pagesize=A4,rightMargin=28,leftMargin=28,topMargin=24,bottomMargin=24,title="Resume")
+            doc.build(story)
+            page_count=len(re.findall(rb"/Type\s*/Page\b",candidate.read_bytes()))
+            if page_count==1:
+                with candidate.open("rb") as source, path.open("wb") as target: target.write(source.read())
+                return
+        raise SystemExit("The resume draft still exceeds one A4 page at the compact layout size. Shorten or select fewer bullets, then export again.")
 
 
 def main():
