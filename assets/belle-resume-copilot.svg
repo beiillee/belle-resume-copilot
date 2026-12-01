@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Belle Resume Copilot icon">
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#253858"/>
+  <path d="M37 27h39l18 18v56H37z" fill="#fff"/>
+  <path d="M76 27v19h18" fill="#dbeafe"/>
+  <path d="M48 62h35M48 74h35M48 86h22" stroke="#4f6bed" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="91" cy="91" r="17" fill="#f6b73c" stroke="#253858" stroke-width="5"/>
+  <path d="m83 91 6 6 11-13" fill="none" stroke="#253858" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
