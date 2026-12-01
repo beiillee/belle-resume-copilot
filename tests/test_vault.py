@@ -48,6 +48,12 @@ class VaultIntegration(unittest.TestCase):
         self.assertTrue((self.vault/"history/changes.jsonl").exists())
     def test_delete_requires_exact_confirmation(self):
         self.assertNotEqual(self.run_vault("delete","EXP-001","--confirm-record","wrong",ok=False).returncode,0)
+    def test_duplicate_experience_is_flagged(self):
+        data=json.loads((self.vault/"data/experiences.json").read_text())
+        row=dict(data["experiences"][0]); row["id"]="EXP-002"; data["experiences"].append(row)
+        (self.vault/"data/experiences.json").write_text(json.dumps(data))
+        result=self.run_vault("validate",ok=False)
+        self.assertIn("possible duplicate records",result.stdout)
     def test_skills_certificates_awards_and_portfolio_crud(self):
         entry=self.tmp/"certificate.json"; entry.write_text(json.dumps({"name":"Synthetic Certificate","issuer":"Example Org"}))
         self.run_vault("collection-add","certificates","--entry-json",str(entry))
