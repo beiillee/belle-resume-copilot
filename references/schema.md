@@ -23,6 +23,6 @@ Every experience record contains:
 
 Profile details and skills also include sources and a verification state. Do not coerce an unknown or approximate date into a precise date. Preserve metrics with their original unit and scope. `needs_verification` is not evidence of completion.
 
-The JSON Schema is in `experience.schema.json`. Run `python3 scripts/vault.py validate --vault PATH` after imports or edits. Duplicate detection compares normalized name, category, and overlapping dates; review flagged records rather than merging automatically.
+The JSON Schema is in `experience.schema.json`. Run `python3 scripts/vault.py validate --vault PATH` after imports or edits. Duplicate detection flags normalized name and category matches; review flagged records rather than merging automatically.
 
 Use `collection-list`, `collection-add`, `collection-update`, and `collection-delete` for skills, certificates, awards, and portfolio links. Collection entries get stable IDs and timestamps. These changes create a data snapshot and audit-log entry just like experience updates.
