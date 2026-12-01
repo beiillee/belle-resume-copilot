@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "profile": {"display_name": "Alex Example", "preferred_location": "Example City", "verification_state": "synthetic sample"},
+  "skills": [{"name": "Python", "group": "Data", "evidence": "Used in this synthetic example", "source": ["synthetic sample"], "resume_include": true}],
+  "certificates": [],
+  "awards": [],
+  "portfolio": [],
+  "experiences": [
+    {
+      "id": "EXP-001", "category": "project", "name": "Sample Inventory Dashboard", "start_date": "2025-01", "end_date": "2025-04",
+      "background": "Synthetic example for testing an inventory dashboard.", "responsibilities": ["Built a sample data dashboard."],
+      "tech_stack": ["Python", "pandas"], "quantified_results": [], "status": "completed", "links": [],
+      "skill_tags": ["Python", "data visualization"], "source": ["synthetic sample"],
+      "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z", "notes": "Fictional sample."
+    }
+  ]
+}
