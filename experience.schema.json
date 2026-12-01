@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/beiillee/belle-resume-copilot/experience.schema.json",
+  "title": "Career Experience Vault",
+  "type": "object",
+  "required": ["schema_version", "profile", "skills", "certificates", "awards", "portfolio", "experiences"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "profile": {"type": "object"},
+    "skills": {"type": "array", "items": {"type": "object"}},
+    "certificates": {"type": "array", "items": {"type": "object"}},
+    "awards": {"type": "array", "items": {"type": "object"}},
+    "portfolio": {"type": "array", "items": {"type": "object"}},
+    "experiences": {"type": "array", "items": {"$ref": "#/$defs/experience"}}
+  },
+  "$defs": {
+    "experience": {
+      "type": "object",
+      "required": ["id", "category", "name", "start_date", "end_date", "background", "responsibilities", "tech_stack", "quantified_results", "status", "links", "skill_tags", "source", "created_at", "updated_at", "notes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^EXP-[0-9]{3,}$"},
+        "category": {"enum": ["education", "internship", "project", "research", "competition", "campus", "other"]},
+        "name": {"type": "string", "minLength": 1},
+        "start_date": {"type": ["string", "null"]},
+        "end_date": {"type": ["string", "null"]},
+        "background": {"type": "string"},
+        "responsibilities": {"type": "array", "items": {"type": "string"}},
+        "tech_stack": {"type": "array", "items": {"type": "string"}},
+        "quantified_results": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["completed", "launched", "in_progress", "planned", "offer_pending", "needs_verification"]},
+        "links": {"type": "array", "items": {"type": "string", "format": "uri"}},
+        "skill_tags": {"type": "array", "items": {"type": "string"}},
+        "source": {"type": "array", "items": {"type": "string"}},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}
