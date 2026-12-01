@@ -10,7 +10,7 @@
 | Vault JSON schema, validation, duplicate warnings, audit log, snapshots, rollback | Implemented and locally tested |
 | Add, update, delete, read, import, export | Implemented; destructive delete requires an exact ID and is reversible from snapshot |
 | JD keyword evidence mapping | Implemented as transparent lexical overlap; human interpretation still needed |
-| Resume Markdown, DOCX, PDF | Implemented as local export scripts; render and page count must be reviewed per output |
+| Resume Markdown, DOCX, PDF | Implemented as local export scripts; PDF fits one A4 page or asks for a shorter draft; inspect DOCX rendering |
 | Chinese and English resume drafting, STAR editing, evidence-based interview prep | Skill workflow supported; language reasoning is performed by the agent, not deterministic scripts |
 | Custom GPT configuration and starters | Manual setup template implemented; no GPT has been created in the account |
 | Automatic private GitHub sync / cross-agent connector | Not implemented; manual, user-authorized access only |
