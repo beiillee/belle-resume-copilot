@@ -1,0 +1,4 @@
+interface:
+  display_name: "Belle Resume Copilot"
+  short_description: "Maintain career records and tailor truthful resumes"
+  default_prompt: "Use $belle-resume-copilot to check my authorized private experience vault, then help with the resume or career task I describe."
